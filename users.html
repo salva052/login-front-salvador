@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Usuarios</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="login.html">Login</a>
+      <a class="active" href="users.html">Usuarios</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Lista de usuarios autorizados</h1>
+    <table id="usersTable">
+      <thead><tr><th>ID</th><th>Usuario</th><th>Rol</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <footer class="site-footer">
+    <span><strong>Salvador Olivares Mauricio</strong> — <span id="fecha"></span></span>
+  </footer>
+
+ <script>
+  document.getElementById('fecha').textContent = new Date().toLocaleDateString();
+
+  fetch('http://localhost:3000/api/users')
+    .then(r => r.json())
+    .then(list => {
+      const tbody = document.querySelector('#usersTable tbody');
+      tbody.innerHTML = list
+        .map(u => `<tr><td>${u.id}</td><td>${u.username}</td><td>${u.role || '-'}</td></tr>`)
+        .join('');
+    })
+    .catch(() => {
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'No se pudo cargar la lista',
+      });
+    });
+</script>
+

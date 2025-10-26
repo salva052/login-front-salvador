@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="login.html">Login</a>
+      <a href="users.html">Usuarios</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Bienvenido a la práctica Front/Back</h1>
+    <p>Este es el <strong>Home</strong> con textos modificados: integración básica entre un frontend estático y un backend en Express.</p>
+    <p>Usa el menú para ir a <em>About</em> o probar el <em>Login</em>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <span><strong>Salvador Olivares Mauricio</strong> — <span id="fecha"></span></span>
+  </footer>
+  <script>
+    document.getElementById('fecha').textContent = new Date().toLocaleDateString();
+  </script>
+</body>
+</html>

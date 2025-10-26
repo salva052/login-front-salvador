@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a class="active" href="about.html">About</a>
+      <a href="login.html">Login</a>
+      <a href="users.html">Usuarios</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>About</h1>
+    <p>Esta práctica demuestra cómo consumir una API de autenticación sencilla, manejar estados de éxito/error con <strong>SweetAlert2</strong> y mantener un footer visible al final del viewport.</p>
+    <p>El backend expone <code>/api/login</code> y <code>/api/users</code>, y el frontend muestra los resultados al usuario.</p>
+  </main>
+
+  <footer class="site-footer">
+    <span><strong>Salvador Olivares Mauricio</strong> — <span id="fecha"></span></span>
+  </footer>
+  <script>
+    document.getElementById('fecha').textContent = new Date().toLocaleDateString();
+  </script>
+</body>
+</html>

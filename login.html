@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a class="active" href="login.html">Login</a>
+      <a href="users.html">Usuarios</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Login</h1>
+    <form id="loginForm" class="card">
+      <label>Usuario
+        <input type="text" name="username" required />
+      </label>
+      <label>Contraseña
+        <input type="password" name="password" required />
+      </label>
+      <button type="submit">Entrar</button>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <span><strong>Salvador Olivares Mauricio</strong> — <span id="fecha"></span></span>
+  </footer>
+
+  <script src="./main.js"></script>
+  <script>
+    document.getElementById('fecha').textContent = new Date().toLocaleDateString();
+  </script>
+</body>
+</html>
